@@ -35,6 +35,7 @@
 #include "idlib/non_copyable.hpp"
 #include <atomic>
 #include <mutex>
+#include <stdexcept>
 
 namespace idlib {
 
