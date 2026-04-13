@@ -35,7 +35,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
-#include <Windows.h>
+#include <windows.h>
 
 #pragma push_macro("IDLIB_PRIVATE")
 #undef IDLIB_PRIVATE

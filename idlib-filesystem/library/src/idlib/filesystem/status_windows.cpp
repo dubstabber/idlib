@@ -28,7 +28,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
-#include <Windows.h>
+#include <windows.h>
 
 #include "idlib/filesystem/header.in"
 

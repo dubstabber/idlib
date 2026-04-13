@@ -28,6 +28,8 @@
 
 #pragma once
 
+#include <cstddef>
+
 #pragma push_macro("IDLIB_PRIVATE")
 #undef IDLIB_PRIVATE
 #define IDLIB_PRIVATE (1)

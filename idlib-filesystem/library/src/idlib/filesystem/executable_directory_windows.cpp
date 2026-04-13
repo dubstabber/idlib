@@ -27,8 +27,8 @@
 #if defined (ID_WINDOWS)
 
 #define NOMINMAX
-#include <Windows.h>
-#include <Shlwapi.h>
+#include <windows.h>
+#include <shlwapi.h>
 
 #include "idlib/filesystem/header.in"
 

@@ -24,6 +24,8 @@
 
 #pragma once
 
+#include <cstddef>
+
 #include "idlib/platform.hpp"
 
 namespace idlib {
