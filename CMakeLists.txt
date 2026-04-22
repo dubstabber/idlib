@@ -8,8 +8,8 @@ message("building Idlib")
 # Enable/disable enables fetching of google test.
 # The value of this option can be set from the command-line by -Didlib-with-fetch-googletest=(ON|OFF).
 option(idlib-with-fetch-googletest
-       "enable/disable fetching of google test. ON enables the content fetch, OFF disables thsi content fetch. Initial value is ON."
-       ON)
+       "enable/disable fetching of google test. ON enables the content fetch, OFF disables this content fetch. Initial value is OFF."
+       OFF)
 
 # Enable/disable compilation and execution of unit tests.
 # The value of this option can be set from the command-line by -Didlib-with-tests=(ON|OFF).
@@ -40,19 +40,35 @@ endif()
 
 # Add subdirectories for the library and the tests.
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/library)
-if (idlib-with-fetch-googletest)
-  include(FetchContent)
-  set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-  FetchContent_Declare(
-    googletest
-    URL https://github.com/google/googletest/archive/refs/tags/v1.16.0.zip
-  )
-  # For Windows: Prevent overriding the parent project's compiler/linker settings
-  #set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-  FetchContent_MakeAvailable(googletest)
-endif()
 
 if (idlib-with-tests)
+  if (NOT TARGET GTest::gtest_main)
+    set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+    if (idlib-with-fetch-googletest)
+      include(FetchContent)
+      FetchContent_Declare(
+        googletest
+        URL https://github.com/google/googletest/archive/refs/tags/v1.16.0.zip
+      )
+      FetchContent_MakeAvailable(googletest)
+    elseif (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../external/googletest/CMakeLists.txt")
+      set(BUILD_GMOCK ON CACHE BOOL "" FORCE)
+      add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../external/googletest"
+                       "${CMAKE_BINARY_DIR}/external/googletest")
+    else()
+      message(FATAL_ERROR
+              "GoogleTest is required to build tests, but neither fetching nor the vendored "
+              "external/googletest tree is available. Enable -Didlib-with-fetch-googletest=ON "
+              "or provide the vendored dependency.")
+    endif()
+
+    if (TARGET gtest AND NOT TARGET GTest::gtest)
+      add_library(GTest::gtest ALIAS gtest)
+    endif()
+    if (TARGET gtest_main AND NOT TARGET GTest::gtest_main)
+      add_library(GTest::gtest_main ALIAS gtest_main)
+    endif()
+  endif()
   enable_testing()
   add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/tests)
 endif()
