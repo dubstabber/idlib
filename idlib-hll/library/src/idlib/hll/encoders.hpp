@@ -25,6 +25,7 @@
 #pragma once
 
 #include "idlib/hll/encoder.hpp"
+#include <cstdint>
 #include <string>
 
 namespace idlib::hll {
